@@ -16,7 +16,7 @@ const CODH =
   '<a href="https://geoshape.ex.nii.ac.jp/city/" target="_blank">『歴史的行政区域データセットβ版』（CODH作成）</a>';
 const ESTAT = '<a href="https://www.e-stat.go.jp/" target="_blank">e-Stat</a>';
 
-/** 当時の市区町村の境界 (dataset-codh の scripts/build-tiles.sh) */
+/** 当時の市区町村の境界 (codh の city.boundary_tiles が指すアセット) */
 const BOUNDARY_TILES = import.meta.env.VITE_BOUNDARY_TILES as string;
 
 // 左の地図: 当時の写真と境界
