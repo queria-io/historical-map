@@ -1,5 +1,5 @@
 // 統計の欄が Queria に実行する SQL
-import { lit } from "queria";
+import { lit } from "@queria-io/viz";
 
 // --- 当時の市町村と、今の市区町村との重なり ---
 export type City = {
