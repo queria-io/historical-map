@@ -140,7 +140,7 @@ export const App = () => {
 
   // クリックを待たずに DuckDB を起こして、最初に使うデータセットを読んでおく
   useEffect(() => {
-    preload(["codh.city.municipality"]).catch(() => undefined);
+    preload(["codh.city.municipalities"]).catch(() => undefined);
   }, []);
 
   return (

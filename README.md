@@ -4,21 +4,21 @@
 
 - 背景: [地理院タイル](https://maps.gsi.go.jp/development/ichiran.html)の年代別空中写真と、今の地図（標準地図・淡色地図・最新の写真）。ブラウザからリアルタイムに読み込みます
 - 今の境界: Queria の境界タイル（`nlftp` の行政区域、assets.queria.io/boundaries/）
-- 当時の境界: `codh` データセットの `city.boundary` を PMTiles にしたもの（`city.boundary_tiles` の行が指すアセット。dataset-codh の `scripts/build-tiles.sh` で作る）
+- 当時の境界: `codh` データセットの `city.boundaries` を PMTiles にしたもの（`city.boundary_tiles` の行が指すアセット。dataset-codh の `scripts/build-tiles.sh` で作る）
 - 統計: クリックした市町村の値を、ブラウザの DuckDB（WASM）で Queria の公開データセットに SQL を実行して取得します
-- 地名の検索: 当時の市町村名は `codh.city.municipality`、今の住所は Queria のジオコーダー（geocoder.queria.io の `/v1/forward`）で引きます
+- 地名の検索: 当時の市町村名は `codh.city.municipalities`、今の住所は Queria のジオコーダー（geocoder.queria.io の `/v1/forward`）で引きます
 
 | 表示する値 | 元のテーブル |
 | --- | --- |
-| 当時の市町村の名前・期間・面積、今の市区町村との重なり | `codh.city.municipality`、`codh.city.current_overlap` |
-| 移り変わり（合併・編入・改称・分割） | `codh.city.succession` |
-| 今の市区町村の人口・世帯数・面積・人口密度 | `e_stat.census.census_municipality_2025`（名前は `soumu.code.municipality`） |
-| 当時の区域の人口・世帯数（1995 年から、その年の市町村コード） | `e_stat.resident_registry.population`（日本人住民） |
-| 今の市区町村の人口・年齢 3 区分の割合（今の区域に組み替えた値、1980 年から） | `e_stat.ssds.a_municipal_population` |
-| 小学校の児童数と学校数 | `e_stat.ssds.e_municipal_education` |
-| 市外へ通勤する人の割合（他市区町村への通勤者数 ÷ 就業者数）と産業 3 部門の就業者の割合 | `e_stat.ssds.f_municipal_labor` |
-| 製造品出荷額等 | `e_stat.ssds.c_municipal_economy` |
-| 今の市区町村の住宅地の地価の中央値（1995 年から） | `reinfolib.main.mart_land_prices`（地価公示・地価調査） |
+| 当時の市町村の名前・期間・面積、今の市区町村との重なり | `codh.city.municipalities`、`codh.city.current_overlaps` |
+| 移り変わり（合併・編入・改称・分割） | `codh.city.successions` |
+| 今の市区町村の人口・世帯数・面積・人口密度 | `e_stat.census.population_and_households_by_city_2025`（名前は `soumu.code.municipalities`） |
+| 当時の区域の人口・世帯数（1995 年から、その年の市町村コード） | `e_stat.resident_registry.population_by_city_annual`（日本人住民） |
+| 今の市区町村の人口・年齢 3 区分の割合（今の区域に組み替えた値、1980 年から） | `e_stat.social_demographic_statistics.population_and_households_by_city_annual` |
+| 小学校の児童数と学校数 | `e_stat.social_demographic_statistics.education_by_city_annual` |
+| 市外へ通勤する人の割合（他市区町村への通勤者数 ÷ 就業者数）と産業 3 部門の就業者の割合 | `e_stat.social_demographic_statistics.labor_by_city_annual` |
+| 製造品出荷額等 | `e_stat.social_demographic_statistics.economic_base_by_city_annual` |
+| 今の市区町村の住宅地の地価の中央値（1995 年から） | `reinfolib.real_estate.land_prices`（地価公示・地価調査） |
 
 ## 構成
 

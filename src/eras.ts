@@ -1,5 +1,5 @@
 // 背景に選べる年代。国土地理院の年代別空中写真 (https://maps.gsi.go.jp/development/ichiran.html) と、
-// 重ねる市区町村の境界の基準日 (codh の city.boundary、タイルのレイヤー名 city_YYYYMMDD)。
+// 重ねる市区町村の境界の基準日 (codh の city.boundaries、タイルのレイヤー名 city_YYYYMMDD)。
 // 地理院タイルはリアルタイムに読み込み、出典を表示すれば申請は要らない
 import { photoUrl } from "./kit/photoTiles";
 

@@ -1,4 +1,4 @@
-// このアプリが読む Queria のデータセット。SQL では codh.city.municipality のように別名で書く
+// このアプリが読む Queria のデータセット。SQL では codh.city.municipalities のように別名で書く
 import { connect } from "@queria-io/viz";
 
 const conn = connect({ datasets: ["queria/codh", "queria/e_stat", "queria/reinfolib", "queria/soumu"] });
