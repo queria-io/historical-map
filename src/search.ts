@@ -1,4 +1,4 @@
-// 地名の検索。当時の市町村名は codh.city.municipality から、今の住所は Queria のジオコーダーから引く
+// 地名の検索。当時の市町村名は codh.city.municipalities から、今の住所は Queria のジオコーダーから引く
 import { lit } from "@queria-io/viz";
 import { geocode } from "./kit/geocoder";
 import { query } from "./queria";
@@ -28,10 +28,10 @@ const cities = async (q: string, date: string): Promise<Hit[]> => {
     valid_from: string;
     valid_to: string | null;
   }>(`
-    SELECT geoshape_city_id AS id, full_name, address, lng, lat,
+    SELECT geoshape_city_id AS id, full_name, address, longitude AS lng, latitude AS lat,
            CAST(valid_from AS VARCHAR) AS valid_from, CAST(valid_to AS VARCHAR) AS valid_to
-    FROM codh.city.municipality
-    WHERE lng IS NOT NULL AND (full_name LIKE ${lit(`%${q}%`)} OR address LIKE ${lit(`%${q}%`)})
+    FROM codh.city.municipalities
+    WHERE longitude IS NOT NULL AND (full_name LIKE ${lit(`%${q}%`)} OR address LIKE ${lit(`%${q}%`)})
     ORDER BY (valid_from <= DATE ${lit(date)} AND coalesce(valid_to > DATE ${lit(date)}, true)) DESC,
              full_name <> ${lit(q)}, valid_from DESC
     LIMIT 12`);
