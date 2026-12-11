@@ -40,6 +40,8 @@ pnpm run deploy        # 手元からビルドして Cloudflare Workers にデ�
 
 main にマージすると、Cloudflare の Workers Builds が `pnpm run build` と `npx wrangler deploy` を実行して historical-map.queria.io にデプロイします。
 
+ジオコーダーはキーのない呼び出しを断るので、ビルドのときに環境変数 `VITE_QUERIA_API_KEY` にブラウザ用キーを渡します。キーは Queria の設定画面（キー）で作り、Origin に `https://historical-map.queria.io` を、API にジオコーダーを登録します。本番のキーは Cloudflare の historical-map の Workers Builds のビルド変数に置きます。手元で試すときは Origin に `http://localhost:5173` も足したキーを `.env.local` に書きます。キーがないと住所の検索は何も返しません。
+
 当時の境界のタイルの URL は `.env` の `VITE_BOUNDARY_TILES` です。`codh.city.boundary_tiles` の `sha256` から `https://data.queria.io/datasets/queria/codh/assets/<sha256>` と書きます。
 
 ## 出典
