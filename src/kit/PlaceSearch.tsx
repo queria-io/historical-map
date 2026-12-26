@@ -59,7 +59,9 @@ export const PlaceSearch = <H extends Hit>({ search, onPick, placeholder }: Prop
           setOpen(true);
         }}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && hits[0]) pick(hits[0]);
+          // 日本語の変換を決める Enter では選ばない (Safari は決めたあとの Enter を keyCode 229 で送る)
+          const composing = e.nativeEvent.isComposing || e.keyCode === 229;
+          if (e.key === "Enter" && !composing && hits[0]) pick(hits[0]);
           if (e.key === "Escape") setOpen(false);
         }}
       />
