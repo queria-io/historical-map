@@ -10,10 +10,10 @@ importers:
     dependencies:
       '@queria-io/viz':
         specifier: ^0.32.2
-        version: 0.32.2(maplibre-gl@5.24.0)(react@19.3.1)
+        version: 0.32.2(maplibre-gl@5.24.2)(react@19.3.1)
       maplibre-gl:
-        specifier: ^5.24.0
-        version: 5.24.0
+        specifier: ^5.24.2
+        version: 5.24.2
       pmtiles:
         specifier: ^4.5.0
         version: 4.5.0
@@ -1320,8 +1320,8 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  maplibre-gl@5.24.0:
-    resolution: {integrity: sha512-ALyFxgtd5R+65UqZ/++lOqwWcC0SNho9c27fYSyLmG7AfnAul2o46F05aDJGPbFU57wos9dgcIySHs0Xe6ia3A==}
+  maplibre-gl@5.24.2:
+    resolution: {integrity: sha512-DDk/s+91kHQ7FTz967meLpVdb1+H0g8Sn6izPaT7Mlm2LUcOk+VqcMjiTxoMuWsnvTnrkcIEgDSx7hIVAcqWWQ==}
     engines: {node: '>=16.14.0', npm: '>=8.1.0'}
 
   math-intrinsics@1.1.0:
@@ -2103,7 +2103,7 @@ snapshots:
       fzstd: 0.1.1
       hyparquet: 1.32.0
 
-  '@queria-io/viz@0.32.2(maplibre-gl@5.24.0)(react@19.3.1)':
+  '@queria-io/viz@0.32.2(maplibre-gl@5.24.2)(react@19.3.1)':
     dependencies:
       '@duckdb/duckdb-wasm': 1.33.1-dev114.0
       '@queria-io/fdl-js': 0.21.0
@@ -2115,7 +2115,7 @@ snapshots:
       '@uwdata/mosaic-sql': 0.35.1
       '@uwdata/vgplot': 0.35.1
     optionalDependencies:
-      maplibre-gl: 5.24.0
+      maplibre-gl: 5.24.2
       react: 19.3.1
     transitivePeerDependencies:
       - '@uwdata/mosaic-duckdb'
@@ -2718,7 +2718,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  maplibre-gl@5.24.0:
+  maplibre-gl@5.24.2:
     dependencies:
       '@mapbox/jsonlint-lines-primitives': 2.0.3
       '@mapbox/point-geometry': 1.1.0
